@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: LogHub
+
+  # Habilitando Virtual Threads (Project Loom) - Crucial para Java 21+
+  threads:
+    virtual:
+      enabled: true
+
+  # Configuração Docker Compose (O Spring gerencia o ciclo de vida)
+  docker:
+    compose:
+      enabled: true
+      file: compose.yaml
+      lifecycle-management: start-and-stop # Para e sobe containers junto com o app
+
+  # Configurações de Dados (Serão sobrescritas pelo Docker Compose automaticamente,
+  # mas é bom ter o placeholder)
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: user
+    password: password
+  mongodb:
+    uri: mongodb://user:password@localhost:27017/loghub_db?authSource=admin
+
+# Monitoramento
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info,metrics,prometheus"
